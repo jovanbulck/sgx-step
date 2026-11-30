@@ -27,6 +27,7 @@
 #include <linux/sched.h>
 #include <asm/irq.h>
 #include <asm/apic.h>
+#include <asm/desc.h>
 
 #include <linux/fs.h>
 #include <linux/miscdevice.h>
@@ -136,6 +137,10 @@ static int save_idt(void)
                   :"=m"(g_idtr) :: );
     log("original IDT: %#llx with size %u", g_idtr.base, g_idtr.size+1);
     RET_ASSERT(g_idtr.base);
+
+    /* VM exits set the IDTR limit to 0xffff and KVM doesn't restore it */
+    if (g_idtr.size + 1 > IDT_ENTRIES * sizeof(gate_desc))
+        g_idtr.size = IDT_ENTRIES * sizeof(gate_desc) - 1;
 
     g_idt_copy = kmalloc(g_idtr.size+1, GFP_KERNEL);
     RET_ASSERT(g_idt_copy);
