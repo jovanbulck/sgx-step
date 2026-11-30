@@ -83,6 +83,9 @@ void map_idt(idt_t *idt)
     asm volatile ("sidt %0\n\t"
                   :"=m"(idtr) :: );
     entries = (idtr.size+1)/sizeof(gate_desc_t);
+    /* IDTR limit may be 0xffff after a VM exit */
+    if (entries > 256)
+        entries = 256;
     dump_dtr(&idtr, entries);
 
     ASSERT( idtr.base );
