@@ -332,7 +332,7 @@ timer interval.
 Important: do not worry when there are some zero-steps left, as
 long as you make progress, you can always deterministically filter out
 zero-steps by looking at the enclave's code PTE accessed bit (which is
-only set when the instruction actually retires and a single-step occured).
+only set when the instruction actually retires and a single-step occurred).
 Thus, after configuring a conservative timer interval that always precludes
 multi-steps, SGX-Step can achieve noiseless single-stepping at a _perfect_,
 instruction-level granularity.
